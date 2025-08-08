@@ -13,6 +13,7 @@ import datasets
 import numpy as np
 from datasets import Features, IterableDataset
 from escnn.group import Representation, groups_dict
+from dha.utils.mysc import safe_standardize
 
 log = logging.getLogger(__name__)
 
@@ -192,7 +193,8 @@ class DynamicsRecording:
         if standardize:
             state_mean, var = self.state_moments()
             state_std = np.sqrt(var)
-            state_trajs = (state_trajs - state_mean) / state_std
+            # state_trajs = (state_trajs - state_mean) / state_std
+            state_trajs = safe_standardize(state_trajs, state_mean, state_std)
 
         return state_trajs
 
@@ -398,7 +400,8 @@ class DynamicsRecording:
         # Define the state at time t and the states at time [t+1, t+pred_horizon]
         state_traj = np.concatenate(state_obs, axis=-1).reshape(batch_size, time_horizon, -1)
         if state_mean is not None and state_std is not None:
-            state_traj = (state_traj - state_mean) / state_std
+            # state_traj = (state_traj - state_mean) / state_std
+            state_traj = safe_standardize(state_traj, state_mean, state_std)
         return dict(state=state_traj[:, 0], next_state=state_traj[:, 1:])
 
     @staticmethod

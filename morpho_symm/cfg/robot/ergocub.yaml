@@ -74,3 +74,7 @@ reflection_Q_js: [
     1, 1, 1,               # 'thumb_add', 'thumb_prox', 'thumb_dist'
   ]
 ]
+
+# Transformation for Euler angles in 'xyz' convention
+permutation_euler_xyz: [[0, 1, 2]]
+reflection_euler_xyz: [[-1, 1, -1]]
